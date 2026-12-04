@@ -1,0 +1,72 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #23382b;
+  background: #eff5ed;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: wait; }
+:focus-visible { outline: 3px solid #376d9b; outline-offset: 3px; }
+
+.app { width: 100%; max-width: 800px; margin: 0 auto; padding: 44px 24px 28px; }
+.page-header { margin-bottom: 28px; }
+.eyebrow { margin: 0 0 12px; color: #46714e; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+h1 { margin: 0 0 14px; font-size: clamp(30px, 6vw, 42px); line-height: 1.15; letter-spacing: -1px; }
+.intro { margin: 0; color: #586657; line-height: 1.6; }
+h2 { margin: 0; font-size: 21px; }
+.panel { margin-bottom: 20px; padding: 24px; border: 1px solid #d5e0d1; border-radius: 14px; background: #fffefa; }
+.add-panel h2 { margin-bottom: 20px; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+label[for="item-title"] { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.form-row { display: flex; gap: 12px; }
+#item-title { flex: 1; width: 100%; min-width: 0; padding: 13px 14px; border: 1px solid #aab8a6; border-radius: 7px; color: #23382b; background: #fff; }
+#item-title::placeholder { color: #677362; }
+#item-title[aria-invalid="true"] { border-color: #a12d2d; }
+.button { min-height: 46px; padding: 12px 18px; border: 1px solid transparent; border-radius: 7px; font-weight: 600; }
+.primary-button { color: #fff; background: #286044; }
+.primary-button:hover { background: #1c4b33; }
+.retry-button { color: #23382b; border-color: #aab8a6; background: #fff; }
+.retry-button:hover { background: #edf3e7; }
+.form-error { margin: 10px 0 0; color: #a12d2d; font-size: 14px; line-height: 1.5; }
+
+.list-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.count { margin: 0; padding: 8px 12px; border-radius: 20px; background: #e4efdb; color: #34572d; font-size: 13px; font-weight: 600; }
+.list-help { margin: 12px 0 20px; color: #586657; font-size: 13px; }
+.shopping-list { margin: 0; padding: 0; list-style: none; }
+.shopping-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid #dce5d6;
+  border-radius: 9px;
+  background: #fff;
+}
+.item-label { display: flex; min-width: 0; min-height: 44px; align-items: center; gap: 10px; cursor: pointer; }
+.item-label input { width: 19px; height: 19px; margin: 0; flex-shrink: 0; accent-color: #286044; cursor: pointer; }
+.item-title { min-width: 0; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.item-status { width: max-content; padding: 5px 9px; border-radius: 12px; color: #785917; background: #fff0c5; font-size: 11px; font-weight: 600; }
+.delete-button { min-height: 44px; padding: 8px 10px; border: 1px solid #e2c1b8; border-radius: 6px; color: #a13c2c; background: #fffaf7; font-size: 13px; }
+.delete-button:hover { background: #fce8e0; }
+.shopping-item.bought { background: #f0f6eb; border-color: #d1dfc5; }
+.bought .item-title { color: #5a7054; text-decoration: line-through; }
+.bought .item-status { color: #315d2e; background: #d9edcf; }
+.state-message { margin: 20px 0 0; padding: 26px 14px; color: #586657; background: #f5f8f0; border: 1px dashed #b6c6aa; border-radius: 8px; line-height: 1.6; text-align: center; }
+.error-state { padding: 16px; border: 1px solid #e2c1b8; border-radius: 8px; color: #a13c2c; background: #fff5ef; line-height: 1.6; }
+footer { padding-top: 5px; color: #586657; text-align: center; font-size: 12px; line-height: 1.6; }
+
+@media (max-width: 480px) {
+  .app { padding: 28px 16px 22px; }
+  .panel { padding: 20px 16px; }
+  .form-row { flex-direction: column; }
+  .form-row .button { width: 100%; }
+  .shopping-item { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .item-label { grid-column: 1 / -1; }
+  .item-status { margin-left: 29px; }
+}

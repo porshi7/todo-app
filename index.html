@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#286044">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=grocery">
+  <title>Grocery Shopping List</title>
+</head>
+<body>
+  <main class="app">
+    <header class="page-header">
+      <p class="eyebrow">MY GROCERY PLANNER</p>
+      <h1>Grocery Shopping List</h1>
+      <p class="intro">Plan your shopping. Tick off items as you buy them.</p>
+    </header>
+
+    <section class="panel add-panel" aria-labelledby="add-heading">
+      <h2 id="add-heading">Add an Item</h2>
+      <form id="item-form" novalidate>
+        <fieldset id="item-fields" disabled>
+          <label for="item-title">Item name</label>
+          <div class="form-row">
+            <input id="item-title" name="title" type="text"
+              placeholder="e.g. Milk, bread, or rice" maxlength="200"
+              autocomplete="off" aria-describedby="title-error"
+              aria-invalid="false">
+            <button class="button primary-button" type="submit">+ Add Item</button>
+          </div>
+          <p id="title-error" class="form-error" role="alert" hidden></p>
+        </fieldset>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="list-heading">
+      <div class="list-header">
+        <h2 id="list-heading">My Shopping List</h2>
+        <p id="item-count" class="count" aria-live="polite">0 of 0 bought</p>
+      </div>
+      <p class="list-help">Tick an item after you buy it.</p>
+      <p id="state-message" class="state-message" role="status" aria-live="polite">
+        Loading grocery items...
+      </p>
+      <div id="error-state" class="error-state" role="alert" hidden>
+        <p id="error-message"></p>
+        <button id="retry-button" class="button retry-button" type="button">Try Again</button>
+      </div>
+      <ul id="item-list" class="shopping-list" aria-label="Grocery items"></ul>
+    </section>
+
+    <footer>Your changes last until you refresh the page.</footer>
+    <noscript>Please enable JavaScript to use this shopping list.</noscript>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
